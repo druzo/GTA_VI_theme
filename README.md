@@ -1,140 +1,182 @@
 # Tema Desktop GTA VI / Vice City (`GTA-VI-Vice`)
 
-Transformação visual completa, reversível e auditada (WCAG 2.1 AA/AAA) inspirada em **GTA VI / Vice City** para Linux (Ubuntu 22.04, 24.04 e 26.04+ em sessões **GNOME** e **KDE Plasma**, X11 e Wayland).
+![Versão](https://img.shields.io/badge/release-v1.0.0-FF4FA3?style=flat-square)
+![Plataforma](https://img.shields.io/badge/Linux-Ubuntu%2022.04%20%7C%2024.04%20%7C%2026.04%2B-00E5FF?style=flat-square)
+![Desktop](https://img.shields.io/badge/DE-GNOME%2042--50%2B%20%7C%20KDE%20Plasma%205%2F6-7C3AED?style=flat-square)
+![Contraste](https://img.shields.io/badge/WCAG%202.1-AA%20%2F%20AAA-00E5A3?style=flat-square)
+
+Suíte completa, reversível e auditada (**WCAG 2.1 AA/AAA**) inspirada na estética neon de **GTA VI / Vice City** para desktops Linux — cobrindo **GNOME Shell**, **GTK3**, **GTK4 / Libadwaita**, **Qt5 / Qt6**, **KDE Plasma**, **Firefox**, **qBittorrent**, **Warp Terminal**, **Telegram Desktop**, **GDM** e **ícones HiDPI (`@1x` e `@2x`)**.
 
 ---
 
 ## Sumário
-- [Visão Geral e O Que Inclui](#visão-geral-e-o-que-inclui)
-- [Pré-requisitos](#pré-requisitos)
-- [Guia Passo a Passo de Instalação](#guia-passo-a-passo-de-instalação)
-- [Ativação em Aplicativos Específicos](#ativação-em-aplicativos-específicos)
+- [Visão Geral do Tema](#visão-geral-do-tema)
+- [Requisitos do Sistema](#requisitos-do-sistema)
+- [Dependências por Distribuição](#dependências-por-distribuição)
+- [Instruções de Instalação](#instruções-de-instalação)
+  - [Método A: Instalação Rápida via Release (Recomendado)](#método-a-instalação-rápida-via-release-recomendado)
+  - [Método B: Instalação via Git (com Submódulos)](#método-b-instalação-via-git-com-submódulos)
+- [Configuração em Aplicativos Específicos](#configuração-em-aplicativos-específicos)
 - [Validação Automatizada](#validação-automatizada)
 - [Desinstalação e Rollback](#desinstalação-e-rollback)
 - [Solução de Problemas Comuns](#solução-de-problemas-comuns)
 - [Paleta Oficial e Contraste WCAG](#paleta-oficial-e-contraste-wcag)
-- [Estrutura do Repositório](#estrutura-do-repositório)
+- [Estrutura do Repositório e Changelog](#estrutura-do-repositório-e-changelog)
 
 ---
 
-## Visão Geral e O Que Inclui
-1. **GTK3 Autocontido (`themes/GTA-VI-Vice/gtk-3.0/`)**: folha base escura e assets embutidos localmente (sem depender de `gresource://` externo) + `gtk-override.css` autônomo para compatibilidade total com pacotes **Host**, **Flatpak** e **Snap**.
-2. **GTK4 & Libadwaita (`themes/GTA-VI-Vice/gtk-4.0/`)**: superfícies 100% sólidas e uniformizadas para janelas, menus, popovers, dropdowns, tooltips, sidebars, cards e dialogs.
-3. **Qt5 / Qt6, KDE Plasma e qBittorrent (`themes/GTA-VI-Vice/qt/`)**: elimina transparências quebradas em Wayland via `libqgtk3.so` opaco, `~/.config/kdeglobals`, esquemas para `qt5ct`/`qt6ct` e blacklist de janelas Qt no `blur-my-shell`.
+## Visão Geral do Tema
+1. **GTK3 Autocontido (`themes/GTA-VI-Vice/gtk-3.0/`)**: folha escura base e 126 assets extraídos localmente (sem depender de `resource:///` externo) + `gtk-override.css` autônomo para compatibilidade total com pacotes **nativos**, **Flatpak** e **Snap**.
+2. **GTK4 & Libadwaita (`themes/GTA-VI-Vice/gtk-4.0/`)**: superfícies 100% sólidas e uniformizadas para janelas, menus contextuais, popovers, dropdowns, tooltips, sidebars, cards e dialogs.
+3. **Qt5 / Qt6, KDE Plasma e qBittorrent (`themes/GTA-VI-Vice/qt/`)**: elimina transparências quebradas em Wayland via `libqgtk3.so` opaco, `~/.config/kdeglobals`, paletas `GTA-VI-Vice.conf` (`qt5ct`/`qt6ct`) e proteção automática no `blur-my-shell`.
 4. **Menu de Contexto do Firefox (`firefox/userChrome.css`)**: aplica automaticamente a **Opção A** (fundo sólido `#1E1E1E`, texto `#FFFFFF` e hover `#FF5F57` com texto `#0D0718`) em perfis Snap e nativos.
-5. **Tema de Ícones HiDPI `GTA-VI-Vice` (`icons/GTA-VI-Vice/`)**: SVGs independentes (`@1x` e `@2x`) na paleta neon GTA VI para os itens da Dock e Lixeira (vazia/cheia), herdando pastas roxas `Sweet-Purple` e ícones `candy-icons`.
-6. **GNOME Shell, Tela de Login GDM, Wallpapers 4K e Warp Terminal**: painel translúcido escuro com indicadores neon, tela de bloqueio/login customizada, wallpapers 4K (`wallpapers/`) e tema para o Warp (`warp/gta_vi_vice.yaml`).
+5. **Tema de Ícones HiDPI `GTA-VI-Vice` (`icons/GTA-VI-Vice/`)**: 146 SVGs independentes (`@1x` e `@2x`) na paleta neon GTA VI para os itens da Dock e Lixeira (vazia/cheia), herdando pastas roxas `Sweet-Purple` e ícones `candy-icons`.
+6. **GNOME Shell, Tela de Login GDM, Wallpapers 4K e Warp Terminal**: painel translúcido com indicadores neon, tela de login GDM customizada, papéis de parede 4K procedurais (`wallpapers/`) e tema para o Warp (`warp/gta_vi_vice.yaml`).
 
 ---
 
-## Pré-requisitos
+## Requisitos do Sistema
 
-### 1. Pacotes do Sistema (Ubuntu / Debian)
-Instale as ferramentas básicas utilizadas pelos scripts de build, geração de wallpapers e integração GTK/GNOME:
+| Componente | Especificação Mínima / Suportada | Observações |
+| :--- | :--- | :--- |
+| **Sistema Operacional** | Ubuntu **22.04 LTS**, **24.04 LTS**, **26.04+** | Compatível também com Debian 12+, Pop!_OS, Fedora 40+ e Arch Linux |
+| **Ambiente Gráfico (DE)** | **GNOME 42 a 50+** ou **KDE Plasma 5.27 / 6.x** | Estilização de Shell/Dock/GDM ativa apenas em sessões GNOME |
+| **Servidor Gráfico** | **Wayland** (recomendado) ou **X11** | Totalmente livre de vazamentos de canal alfa em superfícies Wayland EGL |
+| **Resolução / Escala** | **1080p (`@1x`)** até **4K / 6K HiDPI (`@2x` 200%)** | Diretórios de ícones escaláveis dedicados para `Scale=1` e `Scale=2` |
+| **Toolkits Suportados** | **GTK 3.24+**, **GTK 4.10+ / Libadwaita**, **Qt 5.15+ / Qt 6.4+** | Suporte integrado a aplicativos nativos, **Flatpak** e **Snap** |
+| **Python & Utilitários** | **Python 3.10+**, `bash`, `glib-compile-resources`, `magick` | Necessários para os scripts de build, geração 4K e validação |
+| **Permissões** | Usuário comum (ou `sudo` **opcional** apenas para o GDM) | Use `--skip-gdm` para instalar 100% sem privilégios de administrador |
+| **Espaço em Disco** | ~50 MB livres em `$HOME` | Inclui tema completo, wallpapers 4K, ícones base e backups locais |
 
+---
+
+## Dependências por Distribuição
+
+### 1. Pacotes do Sistema
+
+**Ubuntu / Debian / Pop!_OS:**
 ```bash
 sudo apt update
-sudo apt install -y git python3 python3-gi python3-pil gir1.2-gtk-3.0 gir1.2-gtk-4.0 \
-  gir1.2-gdkpixbuf-2.0 libglib2.0-bin imagemagick desktop-file-utils \
+sudo apt install -y git curl tar python3 python3-gi python3-pil \
+  gir1.2-gtk-3.0 gir1.2-gtk-4.0 gir1.2-gdkpixbuf-2.0 libglib2.0-bin \
+  imagemagick desktop-file-utils qt5-gtk-platformtheme qt6-gtk-platformtheme \
   gnome-shell-extensions gnome-shell-extension-manager yaru-theme-gtk
 ```
 
-### 2. Tema Base de Ícones, Cursores e Fonte (Recomendado)
-O tema de ícones `GTA-VI-Vice` atua como camada superior sobre o **Sweet-Purple** (pastas) e o **candy-icons** (demais aplicativos):
+**Fedora:**
+```bash
+sudo dnf install -y git curl tar python3 python3-gobject python3-pillow \
+  gtk3 gtk4 gdk-pixbuf2 glib2-devel ImageMagick desktop-file-utils \
+  gnome-extensions-app
+```
+
+**Arch Linux:**
+```bash
+sudo pacman -S --needed git curl tar python python-gobject python-pillow \
+  gtk3 gtk4 gdk-pixbuf2 glib2 imagemagick desktop-file-utils
+```
+
+### 2. Ícones Base, Cursores, Fontes e Extensões GNOME (Recomendado)
+
+O tema de ícones `GTA-VI-Vice` funciona como camada superior sobre o **Sweet-Purple** (pastas) e o **candy-icons** (demais aplicativos do sistema):
 
 ```bash
 mkdir -p ~/.local/share/icons
 
-# Ícones base candy-icons (sem gerar icon-theme.cache)
+# Clonar o pacote base candy-icons (não gere icon-theme.cache nele)
 git clone --depth 1 https://github.com/EliverLara/candy-icons.git ~/.local/share/icons/candy-icons
 ```
 
-Opcionais recomendados para experiência idêntica:
-- **Cursor**: `Bibata-Modern-Ice` instalado em `~/.local/share/icons/Bibata-Modern-Ice` ou `/usr/share/icons/Bibata-Modern-Ice`.
-- **Fonte Monoespaçada**: `JetBrainsMono Nerd Font` instalada em `~/.local/share/fonts/`.
-- **Extensões GNOME Shell** (instaláveis pelo *Extension Manager*):
-  - `User Themes` (`user-theme@gnome-shell-extensions.gcampax.github.com`) — necessária para aplicar o CSS do painel do GNOME Shell.
-  - `Blur my Shell` (`blur-my-shell@aunetx`) — aplica desfoque no painel superior, Visão Geral e Dock.
+Componentes opcionais para reproduzir 100% do visual de referência:
+- **Tema de Cursor**: `Bibata-Modern-Ice` em `~/.local/share/icons/Bibata-Modern-Ice` ou `/usr/share/icons/Bibata-Modern-Ice`.
+- **Fonte Monoespaçada**: `JetBrainsMono Nerd Font` em `~/.local/share/fonts/`.
+- **Extensões do GNOME Shell** (instale pelo aplicativo *Extension Manager*):
+  - `User Themes` (`user-theme@gnome-shell-extensions.gcampax.github.com`) — habilita o CSS customizado do GNOME Shell.
+  - `Blur my Shell` (`blur-my-shell@aunetx`) — aplica efeito glassmorphism no painel superior, Visão Geral e Dock.
 
 ---
 
-## Guia Passo a Passo de Instalação
+## Instruções de Instalação
 
-### 1. Clonar o Repositório (com Submódulos)
+### Método A: Instalação Rápida via Release (Recomendado)
+O pacote `.tar.gz` oficial da Release já inclui todos os assets e pastas `Sweet-Purple` prontos para uso:
+
 ```bash
+# 1. Baixar e extrair a versão v1.0.0
+curl -fL https://github.com/druzo/GTA_VI_theme/releases/download/v1.0.0/GTA-VI-Vice-Theme-v1.0.0.tar.gz -o /tmp/gta-vi-theme.tar.gz
+tar -xzf /tmp/gta-vi-theme.tar.gz -C ~
+cd ~/GTA_VI_theme
+
+# 2. Instalar pastas Sweet-Purple (caso ainda não estejam em ~/.local/share/icons)
+mkdir -p ~/.local/share/icons
+cp -rn assets/Sweet-folders/Sweet-Purple ~/.local/share/icons/
+
+# 3. Executar o instalador completo (com tela de login GDM — pede sudo na etapa final)
+./install.sh
+
+# OU instalar apenas no espaço do usuário (sem sudo):
+# ./install.sh --skip-gdm
+```
+
+### Método B: Instalação via Git (com Submódulos)
+Ideal caso queira receber atualizações futuras diretamente com `git pull`:
+
+```bash
+# 1. Clonar o repositório incluindo o submódulo Sweet-folders
 git clone --recurse-submodules https://github.com/druzo/GTA_VI_theme.git ~/GTA_VI_theme
 cd ~/GTA_VI_theme
 
-# Copiar as pastas Sweet-Purple do submódulo para ~/.local/share/icons (caso ainda não existam)
+# 2. Instalar pastas Sweet-Purple
+mkdir -p ~/.local/share/icons
 cp -rn assets/Sweet-folders/Sweet-Purple ~/.local/share/icons/
+
+# 3. Aplicar o tema
+./install.sh          # Completo (inclui GDM)
+# ./install.sh --skip-gdm  # Alternativa sem sudo
 ```
 
-### 2. Executar o Instalador
-Você pode escolher entre a instalação completa (que também estiliza a tela de login GDM usando `sudo`) ou a instalação apenas para o seu usuário (sem `sudo`):
-
-**Opção 1 — Instalação Completa (Desktop + Tela de Login GDM):**
-```bash
-./install.sh
-```
-
-**Opção 2 — Instalação Somente no Espaço do Usuário (sem `sudo`):**
-```bash
-./install.sh --skip-gdm
-```
-
-> **Nota**: antes de sobrescrever configurações existentes (`settings.ini`, `kdeglobals`, `userChrome.css`/`user.js` do Firefox e atalhos `.desktop`), o `install.sh` salva backups automáticos na pasta local `backup/` para permitir reversão segura.
-
-### 3. Aplicar Completamente na Sessão
-- A maioria das alterações (GTK3, GTK4, GNOME Shell, Dock e ícones) entra em vigor imediatamente.
-- **Reinicie o Firefox e o qBittorrent** caso estivessem abertos durante a instalação.
-- Em sessões **Wayland**, recomenda-se encerrar a sessão e entrar novamente para atualizar janelas em execução e a tela GDM:
+### Pós-Instalação
+- O instalador cria backups automáticos das suas configurações anteriores em `~/GTA_VI_theme/backup/`.
+- **Feche e reabra o Firefox e o qBittorrent** caso estivessem em execução durante a instalação.
+- Em sessões **Wayland**, encerre a sessão e entre novamente para renovar ícones de aplicativos em execução e ativar o GDM:
   ```bash
   gnome-session-quit --logout
   ```
 
 ---
 
-## Ativação em Aplicativos Específicos
+## Configuração em Aplicativos Específicos
 
 ### Warp Terminal
-O instalador copia automaticamente `gta_vi_vice.yaml` e a imagem de fundo para `~/.local/share/warp-terminal/themes/`. Para selecioná-lo no Warp:
-1. Abra **Settings → Appearance → Themes**.
+Os arquivos `gta_vi_vice.yaml` e `vice-warp-bg.jpg` são instalados automaticamente em `~/.local/share/warp-terminal/themes/`.
+1. No Warp, abra **Settings → Appearance → Themes**.
 2. Selecione **GTA VI Vice City**.
 
-### Aplicativos Qt5 / Qt6 (`qBittorrent`, `Okular`, `Kdenlive`, `VirtualBox`)
-- **GNOME (Ubuntu padrão)** e **Flatpaks KDE**: funcionam automaticamente via `libqgtk3.so` e `~/.config/kdeglobals` já instalados pelo script.
-- **Usuários de `qt5ct` / `qt6ct`**: abra `qt5ct` ou `qt6ct`, vá na aba **Aparência → Esquema de cores → Personalizado** e selecione `GTA-VI-Vice`.
-- **KDE Plasma**: o instalador aplica automaticamente o esquema `GTA-VI-Vice` via `plasma-apply-colorscheme` (também selecionável em *Configurações do Sistema → Cores*).
+### Aplicativos Qt5 / Qt6 (`qBittorrent`, `Okular`, `Kdenlive`, `Qt Creator`, `VirtualBox`)
+- **GNOME (padrão Ubuntu) e Flatpaks KDE**: aplicam as cores sólidas automaticamente via `libqgtk3.so` e `~/.config/kdeglobals`.
+- **Ambientes com `qt5ct` / `qt6ct`**: abra `qt5ct` ou `qt6ct` → **Aparência → Esquema de cores → Personalizado** → selecione `GTA-VI-Vice`.
+- **KDE Plasma**: aplicado automaticamente via `plasma-apply-colorscheme GTA-VI-Vice` (ou em *Configurações do Sistema → Cores*).
 
 ### Telegram Desktop (Opcional)
-Como o Telegram Desktop utiliza um motor próprio de temas:
 1. Abra o Telegram em **Configurações → Configurações de Chat**.
-2. Clique no menu **⋮ → Criar novo tema / Importar tema** (ou envie o arquivo para *Mensagens Salvas* e clique em **Aplicar tema**).
-3. Selecione `themes/GTA-VI-Vice/telegram/gta-vi-vice.tdesktop-theme`.
+2. No menu **⋮**, clique em **Importar tema** (ou envie o arquivo para *Mensagens Salvas* e clique em **Aplicar tema**).
+3. Selecione `~/GTA_VI_theme/themes/GTA-VI-Vice/telegram/gta-vi-vice.tdesktop-theme`.
 
 ---
 
 ## Validação Automatizada
 
-Para confirmar que todas as folhas de estilo, contrastes WCAG, pacotes Snap/Flatpak e ícones HiDPI estão funcionando sem avisos no seu ambiente, execute:
+Execute a suíte de verificação para testar matematicamente o contraste WCAG, a opacidade dos widgets GTK3/GTK4, a integração Flatpak/Snap e a renderização dos ícones em `@1x` e `@2x`:
 
 ```bash
 python3 scripts/validate_theme.py
 ```
 
-O script verifica automaticamente:
-- Razões de contraste **WCAG 2.1 AA/AAA** nos 15 pares principais de cores.
-- Opacidade sólida (`alpha == 1.0`) e ausência de `Gtk-WARNING` em todos os widgets base GTK3.
-- Parsing sem erros em `themes/GTA-VI-Vice/gtk-4.0/gtk.css`.
-- Carregamento limpo de `libqgtk3.so` + `kdeglobals` em apps Qt6 nativos e Flatpak (`qBittorrent`).
-- Configuração do Firefox Snap (`settings.ini`, `gtk.css` sem imports externos e `userChrome.css`).
-- Resolução e renderização real (`@1x` e `@2x`) dos ícones da Dock, Lixeira e pastas.
-
 ---
 
 ## Desinstalação e Rollback
 
-Para remover os links simbólicos, overrides `.desktop`, personalizações do Firefox/Qt e restaurar os arquivos anteriores salvos em `backup/`:
+Para remover todos os links simbólicos, overrides `.desktop`, configurações de Firefox/Qt e restaurar exatamente o estado salvo em `backup/`:
 
 ```bash
 # Reversão completa (incluindo tela de login GDM)
@@ -144,43 +186,44 @@ Para remover os links simbólicos, overrides `.desktop`, personalizações do Fi
 ./rollback.sh --skip-gdm
 ```
 
-Após o rollback, encerre a sessão e faça login novamente para recarregar o GNOME Shell.
+Em seguida, encerre a sessão e faça login novamente.
 
 ---
 
 ## Solução de Problemas Comuns
 
-- **Alguns ícones do `candy-icons` sumiram após rodar utilitários de terceiros**:
-  Nunca execute `gtk-update-icon-cache` dentro de `~/.local/share/icons/candy-icons`, `Sweet-Purple` ou `GTA-VI-Vice`. Como o `candy-icons` utiliza milhares de SVGs simbólicos, o cache binário do GTK descarta SVGs linkados no GNOME Shell. Caso ocorra, basta rodar `./install.sh --skip-gdm` (que remove arquivos `icon-theme.cache` indevidos automaticamente).
-- **Menu de contexto do Firefox não mudou**:
-  Certifique-se de fechar todas as janelas do Firefox (`killall firefox` ou fechar pelo menu) e abri-lo novamente — o Firefox lê `user.js` e `chrome/userChrome.css` apenas na inicialização do perfil.
-- **Ícone de um aplicativo aberto na Dock ainda aparece antigo**:
-  Aplicativos Snap iniciados antes da criação do override em `~/.local/share/applications/` podem manter a referência antiga em memória no Wayland até que o aplicativo seja fechado/reaberto ou a sessão seja reiniciada.
+- **Ícones do `candy-icons` desapareceram após usar ferramentas externas**:
+  Não execute `gtk-update-icon-cache` em `~/.local/share/icons/candy-icons`, `Sweet-Purple` ou `GTA-VI-Vice` — o cache binário do GTK descarta SVGs simbólicos no `StIconTheme` do GNOME Shell. Para corrigir imediatamente, basta reexecutar `./install.sh --skip-gdm`.
+- **Menu contextual do Firefox continua com a cor padrão**:
+  Feche todas as janelas do Firefox (`killall firefox`) e abra-o novamente; o `user.js` e `chrome/userChrome.css` são carregados na inicialização do navegador.
+- **Erro `magick: command not found` no Ubuntu 22.04 / 24.04**:
+  Certifique-se de instalar o pacote `imagemagick`; os arquivos 4K pré-renderizados já acompanham `wallpapers/` caso deseje comentar a regeneração.
 
 ---
 
 ## Paleta Oficial e Contraste WCAG
-- **Fundo Janela / Obsidian**: `#0D0718` com texto `#F5EFFA` (**17.54:1** — AAA)
-- **Fundo Listas / Base**: `#110920` com texto `#F5EFFA` (**17.17:1** — AAA)
-- **Headerbar / Barra Superior**: `#160B29` com texto `#F5EFFA` (**16.71:1** — AAA)
-- **Sidebar**: `#120824` com texto `#EDE4F7` (**15.69:1** — AAA)
-- **Popovers / Cards / Dialogs**: `#190D30` / `#201138` / `#160B2A` (100% opacos)
-- **Destaques Neon**: Rosa `#FF4FA3`, Laranja `#FF8A3D`, Roxo `#7C3AED` / `#6D28D9` e Ciano `#00E5FF`
-- **Seleção e Ação Primária**: `#C81E68` com texto `#FFFFFF` (**5.47:1** — AA)
-- **Menu Contextual (Opção A)**:
-  - Normal: `#1E1E1E` com texto `#FFFFFF` (**16.67:1** — AAA)
-  - Hover / Selecionado: `#FF5F57` com texto `#0D0718` (**6.62:1** — AA)
-  - Desabilitado: `#1E1E1E` com texto `#9A9AA2` (**5.97:1** — AA)
+
+| Superfície / Elemento | Cor de Fundo | Cor do Texto | Razão de Contraste | Nível WCAG 2.1 |
+| :--- | :--- | :--- | :--- | :--- |
+| **Janela Principal (Obsidian)** | `#0D0718` | `#F5EFFA` | **17.54:1** | AAA |
+| **Listas / Views / Entradas** | `#110920` | `#F5EFFA` | **17.17:1** | AAA |
+| **Headerbar / Tooltips** | `#160B29` | `#F5EFFA` | **16.71:1** | AAA |
+| **Sidebar** | `#120824` | `#EDE4F7` | **15.69:1** | AAA |
+| **Cards / Popovers / Dialogs** | `#201138` / `#190D30` / `#160B2A` | `#F5EFFA` | **15.52:1 – 16.68:1** | AAA |
+| **Seleção & Botão Primário** | `#C81E68` | `#FFFFFF` | **5.47:1** | AA |
+| **Menu Contextual — Normal** | `#1E1E1E` | `#FFFFFF` | **16.67:1** | AAA |
+| **Menu Contextual — Hover** | `#FF5F57` | `#0D0718` | **6.62:1** | AA |
+| **Menu Contextual — Desabilitado** | `#1E1E1E` | `#9A9AA2` | **5.97:1** | AA |
 
 ---
 
-## Estrutura do Repositório
-- `install.sh` / `rollback.sh`: scripts principais de instalação e restauração.
-- `themes/GTA-VI-Vice/`: temas `gnome-shell`, `gtk-3.0`, `gtk-4.0`, `qt` (`kdeglobals` + `GTA-VI-Vice.conf`) e `telegram`.
-- `icons/GTA-VI-Vice/`: tema de ícones HiDPI `@1x`/`@2x` para Dock, aplicativos e Lixeira.
-- `firefox/userChrome.css`: folha de estilo para os menus contextuais do Firefox.
-- `gtk-settings/settings.ini`: configuração XDG de tema escuro para GTK3/GTK4 e Snaps.
-- `warp/gta_vi_vice.yaml`: tema de cores para o Warp Terminal.
-- `wallpapers/`: papéis de parede 4K (`vice-sunset-4k.png`, `vice-night-4k.png`) e background do Warp.
-- `gdm/`: recursos e binário `.gresource` para a tela de login GDM.
-- `scripts/`: geradores (`build_gtk3_theme.py`, `build_gta_icons.py`, `build_gdm_theme.py`, `generate_wallpapers.py`) e validador (`validate_theme.py`).
+## Estrutura do Repositório e Changelog
+- `install.sh` / `rollback.sh`: instalador multi-ambiente e script de reversão segura.
+- `CHANGELOG.md`: histórico detalhado de versões e template para futuras melhorias.
+- `themes/GTA-VI-Vice/`: temas `gnome-shell`, `gtk-3.0`, `gtk-4.0`, `qt` e `telegram`.
+- `icons/GTA-VI-Vice/`: tema de ícones neon HiDPI (`@1x` e `@2x`).
+- `firefox/userChrome.css`: customização WCAG para menus do Firefox.
+- `gtk-settings/settings.ini`: configuração escura XDG para GTK3/GTK4 e Snaps.
+- `warp/gta_vi_vice.yaml`: tema para o Warp Terminal.
+- `wallpapers/` & `gdm/`: papéis de parede 4K e tema `.gresource` do GDM.
+- `scripts/`: scripts de build (`build_gtk3_theme.py`, `build_gta_icons.py`, `build_gdm_theme.py`, `generate_wallpapers.py`) e auditoria (`validate_theme.py`).
