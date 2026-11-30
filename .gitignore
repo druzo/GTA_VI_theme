@@ -1,0 +1,6 @@
+# Local pre-customization machine backups (kept on disk for rollback.sh)
+/backup/
+
+# Python caches
+__pycache__/
+*.py[cod]

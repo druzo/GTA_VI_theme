@@ -1,0 +1,30 @@
+name: GTA VI Vice City
+accent:
+  left: '#FF4FA3'
+  right: '#FF8A3D'
+cursor: '#00E5FF'
+background: '#0B0616'
+foreground: '#F5EFFA'
+details: darker
+background_image:
+  path: vice-warp-bg.jpg
+  opacity: 22
+terminal_colors:
+  normal:
+    black: '#160B29'
+    red: '#FF3D71'
+    green: '#00E5A3'
+    yellow: '#FF8A3D'
+    blue: '#7C4DFF'
+    magenta: '#FF4FA3'
+    cyan: '#00E5FF'
+    white: '#E9DFF5'
+  bright:
+    black: '#4A346B'
+    red: '#FF6B93'
+    green: '#4DFFCA'
+    yellow: '#FFB067'
+    blue: '#9D7BFF'
+    magenta: '#FF7EC0'
+    cyan: '#66F0FF'
+    white: '#FFFFFF'

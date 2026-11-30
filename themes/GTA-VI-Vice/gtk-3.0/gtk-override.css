@@ -1,0 +1,385 @@
+/* ==========================================================================
+   GTA VI / Vice City — Self-Contained GTK3 Overrides (Host, Flatpak & Snap)
+   Standalone stylesheet with zero external imports so Snap/Flatpak sandboxes load cleanly.
+   All surface colors are 100% opaque (#RRGGBB) to prevent Qt libqgtk3 alpha
+   leaks on Wayland and maintain WCAG AA (>= 4.5:1) contrast.
+   ========================================================================== */
+
+@define-color theme_fg_color #F5EFFA;
+@define-color theme_text_color #F5EFFA;
+@define-color theme_bg_color #0D0718;
+@define-color theme_base_color #110920;
+@define-color theme_selected_bg_color #C81E68;
+@define-color theme_selected_fg_color #FFFFFF;
+
+@define-color accent_color #FF4FA3;
+@define-color accent_bg_color #C81E68;
+@define-color accent_fg_color #FFFFFF;
+
+@define-color headerbar_bg_color #160B29;
+@define-color headerbar_fg_color #F5EFFA;
+
+@define-color insensitive_bg_color #120A21;
+@define-color insensitive_fg_color #9B8FB0;
+@define-color insensitive_base_color #120A21;
+
+@define-color theme_unfocused_fg_color #D4C8E4;
+@define-color theme_unfocused_text_color #D4C8E4;
+@define-color theme_unfocused_bg_color #0F081C;
+@define-color theme_unfocused_base_color #120A22;
+@define-color theme_unfocused_selected_bg_color #9E1B54;
+@define-color theme_unfocused_selected_fg_color #FFFFFF;
+
+@define-color borders #2E1B4B;
+@define-color unfocused_borders #24153B;
+
+@define-color tooltip_bg_color #160B29;
+@define-color tooltip_fg_color #F5EFFA;
+@define-color menu_bg_color #1E1E1E;
+@define-color menu_fg_color #FFFFFF;
+@define-color popover_bg_color #190D30;
+@define-color popover_fg_color #F5EFFA;
+@define-color dialog_bg_color #160B2A;
+@define-color dialog_fg_color #F5EFFA;
+@define-color sidebar_bg_color #120824;
+@define-color sidebar_fg_color #EDE4F7;
+
+/* --- Opaque Base Windows & Containers (prevents Qt libqgtk3 transparency) --- */
+window,
+.background {
+  background-color: #0D0718;
+  color: #F5EFFA;
+}
+
+window:backdrop,
+.background:backdrop {
+  background-color: #0F081C;
+  color: #D4C8E4;
+}
+
+headerbar,
+.titlebar {
+  background-color: #160B29;
+  background-image: none;
+  border-bottom: 1px solid #5C2258;
+  color: #F5EFFA;
+}
+
+headerbar:backdrop,
+.titlebar:backdrop {
+  background-color: #110820;
+  color: #D4C8E4;
+}
+
+menubar,
+.menubar,
+toolbar,
+.toolbar,
+actionbar,
+statusbar {
+  background-color: #140A26;
+  background-image: none;
+  color: #F5EFFA;
+}
+
+notebook,
+notebook > stack,
+frame,
+.frame,
+scrolledwindow,
+viewport {
+  background-color: #110920;
+  color: #F5EFFA;
+}
+
+notebook > header {
+  background-color: #140A26;
+  border-color: #2E1B4B;
+}
+
+notebook > header > tabs > tab {
+  background-color: #140A26;
+  color: #CFC3E0;
+}
+
+notebook > header > tabs > tab:checked {
+  background-color: #1E1038;
+  color: #FFFFFF;
+  box-shadow: inset 0 -2px 0 #FF4FA3;
+}
+
+/* --- Views, Lists & Inputs (100% solid) --- */
+.view,
+iconview,
+textview,
+textview text,
+treeview.view,
+list,
+listbox {
+  background-color: #110920;
+  color: #F5EFFA;
+}
+
+treeview.view header button {
+  background-color: #160B29;
+  background-image: none;
+  color: #EDE4F7;
+  border-color: #2E1B4B;
+}
+
+entry,
+spinbutton:not(.vertical) {
+  background-color: #110920;
+  background-image: none;
+  color: #F5EFFA;
+  border: 1px solid #3B235E;
+  border-radius: 8px;
+  caret-color: #00E5FF;
+}
+
+entry:focus,
+spinbutton:not(.vertical):focus {
+  border-color: #00E5FF;
+  box-shadow: inset 0 0 0 1px #00E5FF;
+}
+
+entry:disabled,
+spinbutton:disabled {
+  background-color: #120A21;
+  color: #9B8FB0;
+}
+
+/* --- Buttons --- */
+button {
+  background-color: #1A0E30;
+  background-image: none;
+  color: #F5EFFA;
+  border: 1px solid #3B235E;
+  border-radius: 8px;
+}
+
+button:hover {
+  background-color: #261545;
+  border-color: #FF4FA3;
+  color: #FFFFFF;
+}
+
+button:active,
+button:checked {
+  background-color: #341D5E;
+  border-color: #00E5FF;
+  color: #FFFFFF;
+}
+
+button:focus {
+  outline-color: #00E5FF;
+}
+
+button:disabled {
+  background-color: #120A21;
+  border-color: #24153B;
+  color: #9B8FB0;
+}
+
+button.suggested-action {
+  background-color: #C81E68;
+  background-image: none;
+  border-color: #FF4FA3;
+  color: #FFFFFF;
+}
+
+button.suggested-action:hover {
+  background-color: #DC2474;
+  color: #FFFFFF;
+}
+
+button.destructive-action {
+  background-color: #C9184A;
+  background-image: none;
+  border-color: #FF5C8D;
+  color: #FFFFFF;
+}
+
+switch:checked {
+  background-color: #C81E68;
+  border-color: #FF4FA3;
+}
+
+progressbar > trough > progress,
+levelbar > trough > block.filled {
+  background-color: #FF4FA3;
+  background-image: linear-gradient(to right, #6D28D9, #FF4FA3, #FF8A3D);
+}
+
+/* --- Context Menus (Option A — WCAG AAA normal 16.67:1 / AA hover 6.62:1) --- */
+.csd.popup decoration {
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+}
+
+menu,
+.menu,
+.context-menu,
+window.popup > menu,
+.csd.popup > menu {
+  background-color: #1E1E1E;
+  background-image: none;
+  color: #FFFFFF;
+  border: 1px solid #382449;
+  border-radius: 10px;
+  padding: 4px;
+}
+
+menuitem,
+menu > menuitem,
+.menu > menuitem,
+.context-menu > menuitem {
+  background-color: #1E1E1E;
+  color: #FFFFFF;
+  border-radius: 6px;
+  padding: 5px 10px;
+}
+
+menuitem label,
+menuitem arrow,
+menuitem accelerator {
+  color: #FFFFFF;
+}
+
+menuitem:hover,
+menuitem:selected,
+menu > menuitem:hover,
+.menu > menuitem:hover,
+.context-menu > menuitem:hover {
+  background-color: #FF5F57;
+  background-image: none;
+  color: #0D0718;
+}
+
+menuitem:hover label,
+menuitem:hover arrow,
+menuitem:hover accelerator,
+menuitem:selected label,
+menuitem:selected arrow,
+menuitem:selected accelerator {
+  color: #0D0718;
+}
+
+menuitem:disabled,
+menuitem:disabled label,
+menuitem:disabled arrow,
+menuitem:disabled accelerator {
+  background-color: #1E1E1E;
+  color: #9A9AA2;
+}
+
+menu separator,
+.menu separator,
+.context-menu separator {
+  background-color: #332940;
+  min-height: 1px;
+  margin: 4px 6px;
+}
+
+/* --- Popovers & Dropdowns (100% solid) --- */
+popover,
+popover.background,
+combobox window.popup,
+combobox window.popup > frame {
+  background-color: #190D30;
+  background-image: none;
+  color: #F5EFFA;
+  border: 1px solid #4F266B;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+}
+
+popover modelbutton:hover,
+popover.background modelbutton:hover {
+  background-color: #FF5F57;
+  color: #0D0718;
+  border-radius: 6px;
+}
+
+/* --- Tooltips (100% solid) --- */
+tooltip,
+tooltip.background,
+.tooltip {
+  background-color: #160B29;
+  background-image: none;
+  color: #F5EFFA;
+  border: 1px solid #FF4FA3;
+  border-radius: 8px;
+}
+
+tooltip label,
+tooltip * {
+  color: #F5EFFA;
+}
+
+/* --- Sidebars & Dialogs (100% solid) --- */
+placessidebar,
+placessidebar list,
+.sidebar,
+.sidebar list,
+stacksidebar,
+stacksidebar list {
+  background-color: #120824;
+  color: #EDE4F7;
+  border-color: #2E1B4B;
+}
+
+placessidebar row:selected,
+.sidebar row:selected,
+stacksidebar row:selected {
+  background-color: #C81E68;
+  color: #FFFFFF;
+}
+
+placessidebar row:selected label,
+.sidebar row:selected label,
+stacksidebar row:selected label {
+  color: #FFFFFF;
+}
+
+dialog,
+messagedialog,
+dialog .background,
+messagedialog .background {
+  background-color: #160B2A;
+  color: #F5EFFA;
+}
+
+/* --- Scrollbars --- */
+scrollbar,
+scrollbar trough {
+  background-color: #110920;
+  border-color: #24153B;
+}
+
+scrollbar slider {
+  background-color: #4A346B;
+  border-radius: 99px;
+  min-width: 7px;
+  min-height: 7px;
+}
+
+scrollbar slider:hover {
+  background-color: #FF4FA3;
+}
+
+scrollbar slider:active {
+  background-color: #00E5FF;
+}
+
+/* --- Selections (WCAG AA 5.47:1) --- */
+selection,
+*:selected,
+.view:selected,
+treeview.view:selected,
+entry selection,
+textview text selection,
+row:selected {
+  background-color: #C81E68;
+  color: #FFFFFF;
+}

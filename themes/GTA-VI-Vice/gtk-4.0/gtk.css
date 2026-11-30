@@ -1,0 +1,275 @@
+/* ==========================================================================
+   GTA VI / Vice City Theme for GTK4 & Libadwaita (GNOME 42–50+)
+   All surfaces use 100% solid colors (#RRGGBB) with uniform borders/shadows
+   and WCAG AA (>= 4.5:1) text contrast.
+   ========================================================================== */
+
+@define-color accent_color #FF70B8;
+@define-color accent_bg_color #C81E68;
+@define-color accent_fg_color #FFFFFF;
+
+@define-color destructive_color #FF5C8D;
+@define-color destructive_bg_color #C9184A;
+@define-color destructive_fg_color #FFFFFF;
+
+@define-color success_color #00E5FF;
+@define-color success_bg_color #00B8D4;
+@define-color success_fg_color #06121A;
+
+@define-color warning_color #FF8A3D;
+@define-color warning_bg_color #C2410C;
+@define-color warning_fg_color #FFFFFF;
+
+@define-color error_color #FF5C8D;
+@define-color error_bg_color #C9184A;
+@define-color error_fg_color #FFFFFF;
+
+@define-color window_bg_color #0D0718;
+@define-color window_fg_color #F5EFFA;
+
+@define-color view_bg_color #110920;
+@define-color view_fg_color #F5EFFA;
+
+@define-color headerbar_bg_color #160B29;
+@define-color headerbar_fg_color #F5EFFA;
+@define-color headerbar_border_color #5C2258;
+@define-color headerbar_backdrop_color #0F071E;
+@define-color headerbar_shade_color rgba(0, 0, 0, 0.45);
+
+@define-color sidebar_bg_color #120824;
+@define-color sidebar_fg_color #EDE4F7;
+@define-color sidebar_backdrop_color #0D061A;
+@define-color sidebar_shade_color rgba(0, 0, 0, 0.35);
+
+@define-color secondary_sidebar_bg_color #150A28;
+@define-color secondary_sidebar_fg_color #EDE4F7;
+
+@define-color card_bg_color #201138;
+@define-color card_fg_color #F5EFFA;
+@define-color card_shade_color rgba(0, 0, 0, 0.40);
+
+@define-color dialog_bg_color #160B2A;
+@define-color dialog_fg_color #F5EFFA;
+
+@define-color popover_bg_color #190D30;
+@define-color popover_fg_color #F5EFFA;
+@define-color popover_shade_color rgba(0, 0, 0, 0.55);
+
+@define-color thumbnail_bg_color #1A0E33;
+@define-color thumbnail_fg_color #F5EFFA;
+
+/* Libadwaita CSS Custom Properties (GTK 4.16+) */
+:root {
+  --accent-color: #FF70B8;
+  --accent-bg-color: #C81E68;
+  --accent-fg-color: #FFFFFF;
+  --destructive-bg-color: #C9184A;
+  --destructive-fg-color: #FFFFFF;
+  --window-bg-color: #0D0718;
+  --window-fg-color: #F5EFFA;
+  --view-bg-color: #110920;
+  --view-fg-color: #F5EFFA;
+  --headerbar-bg-color: #160B29;
+  --headerbar-fg-color: #F5EFFA;
+  --sidebar-bg-color: #120824;
+  --sidebar-fg-color: #EDE4F7;
+  --secondary-sidebar-bg-color: #150A28;
+  --secondary-sidebar-fg-color: #EDE4F7;
+  --card-bg-color: #201138;
+  --card-fg-color: #F5EFFA;
+  --popover-bg-color: #190D30;
+  --popover-fg-color: #F5EFFA;
+  --dialog-bg-color: #160B2A;
+  --dialog-fg-color: #F5EFFA;
+}
+
+window,
+.background {
+  background-color: #0D0718;
+  color: #F5EFFA;
+}
+
+headerbar {
+  background-color: #160B29;
+  color: #F5EFFA;
+  border-bottom: 1px solid #5C2258;
+}
+
+/* --- Inputs & Buttons --- */
+entry,
+passwordentry > text,
+spinbutton {
+  background-color: #110920;
+  color: #F5EFFA;
+  border: 1px solid #3B235E;
+  border-radius: 8px;
+  caret-color: #00E5FF;
+}
+
+entry:focus-within,
+spinbutton:focus-within {
+  border-color: #00E5FF;
+  outline-color: #00E5FF;
+}
+
+button {
+  background-color: #1A0E30;
+  color: #F5EFFA;
+  border: 1px solid #3B235E;
+  border-radius: 8px;
+}
+
+button:hover {
+  background-color: #261545;
+  border-color: #FF4FA3;
+  color: #FFFFFF;
+}
+
+button:active,
+button:checked {
+  background-color: #341D5E;
+  border-color: #00E5FF;
+  color: #FFFFFF;
+}
+
+button:disabled {
+  background-color: #120A21;
+  border-color: #24153B;
+  color: #9B8FB0;
+}
+
+button.suggested-action {
+  background-color: #C81E68;
+  border-color: #FF4FA3;
+  color: #FFFFFF;
+}
+
+button.suggested-action:hover {
+  background-color: #DC2474;
+  color: #FFFFFF;
+}
+
+button.destructive-action {
+  background-color: #C9184A;
+  border-color: #FF5C8D;
+  color: #FFFFFF;
+}
+
+switch:checked {
+  background-color: #C81E68;
+}
+
+progressbar > trough > progress,
+levelbar > trough > block.filled {
+  background-image: linear-gradient(to right, #6D28D9, #FF4FA3, #FF8A3D);
+}
+
+/* --- Context Menus (Option A — solid #1E1E1E + #FFFFFF / hover #FF5F57 + #0D0718) --- */
+popover.menu > contents {
+  background-color: #1E1E1E;
+  color: #FFFFFF;
+  border: 1px solid #382449;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+  padding: 4px;
+}
+
+popover.menu modelbutton {
+  color: #FFFFFF;
+  border-radius: 6px;
+}
+
+popover.menu modelbutton:hover,
+popover.menu modelbutton:selected,
+popover.menu modelbutton:focus {
+  background-color: #FF5F57;
+  color: #0D0718;
+}
+
+popover.menu modelbutton:hover label,
+popover.menu modelbutton:hover accelerator,
+popover.menu modelbutton:hover arrow,
+popover.menu modelbutton:selected label {
+  color: #0D0718;
+}
+
+popover.menu modelbutton:disabled,
+popover.menu modelbutton:disabled label {
+  color: #9A9AA2;
+}
+
+popover.menu separator {
+  background-color: #332940;
+}
+
+/* --- Popovers & Dropdowns (100% solid) --- */
+popover:not(.menu) > contents,
+dropdown > popover > contents {
+  background-color: #190D30;
+  color: #F5EFFA;
+  border: 1px solid #4F266B;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+}
+
+dropdown > popover listview > row:hover,
+dropdown > popover listview > row:selected {
+  background-color: #FF5F57;
+  color: #0D0718;
+  border-radius: 6px;
+}
+
+/* --- Tooltips, Sidebars & Dialogs (100% solid) --- */
+tooltip,
+tooltip.background {
+  background-color: #160B29;
+  color: #F5EFFA;
+  border: 1px solid #FF4FA3;
+  border-radius: 8px;
+}
+
+.navigation-sidebar,
+.sidebar-pane,
+placessidebar {
+  background-color: #120824;
+  color: #EDE4F7;
+}
+
+.navigation-sidebar > row:selected,
+placessidebar row:selected {
+  background-color: #C81E68;
+  color: #FFFFFF;
+}
+
+window.dialog,
+window.messagedialog,
+dialog,
+messagedialog {
+  background-color: #160B2A;
+  color: #F5EFFA;
+}
+
+/* --- Scrollbars --- */
+scrollbar > range > trough {
+  background-color: #110920;
+}
+
+scrollbar > range > trough > slider {
+  background-color: #4A346B;
+  border-radius: 99px;
+}
+
+scrollbar > range > trough > slider:hover {
+  background-color: #FF4FA3;
+}
+
+scrollbar > range > trough > slider:active {
+  background-color: #00E5FF;
+}
+
+/* --- Selections (WCAG AA 5.47:1) --- */
+selection,
+*:selected {
+  background-color: #C81E68;
+  color: #FFFFFF;
+}

@@ -1,0 +1,163 @@
+// GTA VI / Vice City Theme for Telegram Desktop (100% solid, WCAG AA contrast)
+windowBg: #0d0718;
+windowFg: #f5effa;
+windowBgOver: #1a0e30;
+windowBgRipple: #261545;
+windowFgOver: #ffffff;
+windowSubTextFg: #b8a9cc;
+windowSubTextFgOver: #d4c8e4;
+windowBoldFg: #ffffff;
+windowBoldFgOver: #ffffff;
+windowBgActive: #c81e68;
+windowFgActive: #ffffff;
+windowActiveTextFg: #ff70b8;
+windowShadowFg: #000000;
+windowShadowFgFallback: #05020a;
+
+shadowFg: #00000066;
+slideFadeOutBg: #0d07183c;
+slideFadeOutShadowFg: windowShadowFg;
+
+imageBg: #110920;
+imageBgTransparent: #160b29;
+
+activeButtonBg: #c81e68;
+activeButtonBgOver: #dc2474;
+activeButtonBgRipple: #ff4fa3;
+activeButtonFg: #ffffff;
+activeButtonFgOver: #ffffff;
+activeButtonSecondaryFg: #f5effa;
+activeButtonSecondaryFgOver: #ffffff;
+activeLineFg: #00e5ff;
+activeLineFgError: #ff5c8d;
+
+lightButtonBg: #1a0e30;
+lightButtonBgOver: #261545;
+lightButtonBgRipple: #341d5e;
+lightButtonFg: #ff70b8;
+lightButtonFgOver: #ffffff;
+
+attentionButtonFg: #ff5c8d;
+attentionButtonFgOver: #ffffff;
+attentionButtonBgOver: #c9184a;
+attentionButtonBgRipple: #e11d48;
+
+outlineButtonBg: windowBg;
+outlineButtonBgOver: #1a0e30;
+outlineButtonOutlineFg: #ff4fa3;
+outlineButtonBgRipple: #261545;
+
+menuBg: #1e1e1e;
+menuBgOver: #ff5f57;
+menuBgRipple: #ff7a73;
+menuIconFg: #d4c8e4;
+menuIconFgOver: #0d0718;
+menuSubmenuArrowFg: #d4c8e4;
+menuFgDisabled: #9a9aa2;
+menuSeparatorFg: #332940;
+
+scrollBarBg: #4a346b99;
+scrollBarBgOver: #ff4fa3cc;
+scrollBg: #11092000;
+scrollBgOver: #11092066;
+
+smallCloseIconFg: #b8a9cc;
+smallCloseIconFgOver: #ff4fa3;
+
+radialFg: #ffffff;
+radialBg: #0d071888;
+
+placeholderFg: #9b8fb0;
+placeholderFgActive: #766a8a;
+inputBorderFg: #3b235e;
+filterInputBorderFg: #ff4fa3;
+filterInputActiveBg: #110920;
+filterInputInactiveBg: #160b29;
+
+dialogsBg: #120824;
+dialogsNameFg: #f5effa;
+dialogsChatIconFg: #ff70b8;
+dialogsDateFg: #b8a9cc;
+dialogsTextFg: #cfc3e0;
+dialogsTextFgService: #00e5ff;
+dialogsDraftFg: #ff8a3d;
+dialogsVerifiedIconBg: #00e5ff;
+dialogsVerifiedIconFg: #06121a;
+dialogsSendingIconFg: #b8a9cc;
+dialogsSentIconFg: #00e5ff;
+dialogsUnreadBg: #c81e68;
+dialogsUnreadBgMuted: #4a346b;
+dialogsUnreadFg: #ffffff;
+
+dialogsBgOver: #1c0f36;
+dialogsNameFgOver: #ffffff;
+dialogsChatIconFgOver: #ff70b8;
+dialogsDateFgOver: #d4c8e4;
+dialogsTextFgOver: #ede4f7;
+dialogsTextFgServiceOver: #00e5ff;
+dialogsDraftFgOver: #ff8a3d;
+
+dialogsBgActive: #c81e68;
+dialogsNameFgActive: #ffffff;
+dialogsChatIconFgActive: #ffffff;
+dialogsDateFgActive: #f5effa;
+dialogsTextFgActive: #ffffff;
+dialogsTextFgServiceActive: #ffffff;
+dialogsDraftFgActive: #ffe4e6;
+dialogsUnreadBgActive: #ffffff;
+dialogsUnreadBgMutedActive: #f5effa;
+dialogsUnreadFgActive: #c81e68;
+
+historyComposeAreaBg: #140a26;
+historyComposeAreaFg: #f5effa;
+historyComposeAreaFgService: #b8a9cc;
+historyComposeIconFg: #b8a9cc;
+historyComposeIconFgOver: #ff4fa3;
+historySendIconFg: #00e5ff;
+historySendIconFgOver: #ff4fa3;
+historyPinnedBg: #160b29;
+historyReplyBg: #160b29;
+historyReplyIconFg: #ff4fa3;
+historyReplyCancelFg: #b8a9cc;
+historyReplyCancelFgOver: #ff5f57;
+
+msgInBg: #190d30;
+msgInBgSelected: #341d5e;
+msgOutBg: #2c1248;
+msgOutBgSelected: #4a1d6e;
+msgSelectOverlay: #c81e6855;
+msgStickerOverlay: #c81e6877;
+msgInServiceFg: #ff70b8;
+msgInServiceFgSelected: #ff94ca;
+msgOutServiceFg: #00e5ff;
+msgOutServiceFgSelected: #66f0ff;
+msgInShadow: #00000000;
+msgOutShadow: #00000000;
+msgInDateFg: #b8a9cc;
+msgInDateFgSelected: #ede4f7;
+msgOutDateFg: #d4c8e4;
+msgOutDateFgSelected: #ffffff;
+msgServiceFg: #ffffff;
+msgServiceBg: #1e1038cc;
+msgServiceBgSelected: #c81e68cc;
+msgInReplyBarColor: #ff4fa3;
+msgInReplyBarSelColor: #ff70b8;
+msgOutReplyBarColor: #00e5ff;
+msgOutReplyBarSelColor: #66f0ff;
+msgImgReplyBarColor: #ffffff;
+msgInMonoFg: #00e5ff;
+msgOutMonoFg: #00e5ff;
+msgInMonoFgSelected: #66f0ff;
+msgOutMonoFgSelected: #66f0ff;
+
+topBarBg: #160b29;
+titleBg: #160b29;
+titleBgActive: #160b29;
+titleFg: #b8a9cc;
+titleFgActive: #f5effa;
+
+ trayCounterBg: #c81e68;
+trayCounterBgMute: #4a346b;
+trayCounterFg: #ffffff;
+trayCounterBgMacInvert: #ffffff;
+trayCounterFgMacInvert: #ffffff01;

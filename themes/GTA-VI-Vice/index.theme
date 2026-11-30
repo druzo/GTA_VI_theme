@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=GTA-VI-Vice
+Comment=GTA VI / Vice City inspired dark neon & glassmorphism theme for GNOME 50
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=GTA-VI-Vice
+MetacityTheme=GTA-VI-Vice
+IconTheme=GTA-VI-Vice
+CursorTheme=Bibata-Modern-Ice
+ButtonLayout=close,minimize,maximize:
